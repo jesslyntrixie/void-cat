@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Void Cat</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="home">
+  
+  <!-- Background -->
+  <div class="background"></div>
+
+  <!-- Tiny baked stars (dots) -->
+  <div class="dot dot-1"></div>
+  <div class="dot dot-2"></div>
+  <div class="dot dot-3"></div>
+  <div class="dot dot-4"></div>
+  <div class="dot dot-5"></div>
+  <div class="dot dot-6"></div>
+  <div class="dot dot-7"></div>
+  <div class="dot dot-8"></div>
+  <div class="dot dot-9"></div>
+  <div class="dot dot-10"></div>
+  <div class="dot dot-11"></div>
+  <div class="dot dot-12"></div>
+  <div class="dot dot-13"></div>
+  <div class="dot dot-14"></div>
+  <div class="dot dot-15"></div>
+  <div class="dot dot-16"></div>
+  <div class="dot dot-17"></div>
+  <div class="dot dot-18"></div>
+  <div class="dot dot-19"></div>
+  <div class="dot dot-20"></div>
+  <div class="dot dot-21"></div>
+  <div class="dot dot-22"></div>
+  <div class="dot dot-23"></div>
+  <div class="dot dot-24"></div>
+  <div class="dot dot-25"></div>
+  <div class="dot dot-26"></div>
+  <div class="dot dot-27"></div>
+  <div class="dot dot-28"></div>
+  <div class="dot dot-29"></div>
+  <div class="dot dot-30"></div>
+  <div class="dot dot-31"></div>
+  <div class="dot dot-32"></div>
+  <div class="dot dot-33"></div>
+  <div class="dot dot-34"></div>
+  <div class="dot dot-35"></div>
+  <div class="dot dot-36"></div>
+  <div class="dot dot-37"></div>
+  <div class="dot dot-38"></div>
+  <div class="dot dot-39"></div>
+  <div class="dot dot-40"></div>
+  <div class="dot dot-41"></div>
+  <div class="dot dot-42"></div>
+
+  <!-- Celestial objects -->
+  <div class="moon-container">
+    <img src="assets/moon.png" alt="" class="moon floating" id="moon">
+    <svg class="moon-text-svg" viewBox="0 0 200 200">
+      <defs>
+        <path id="moonCurve" d="M 45,100 A 55,55 0 1,1 155,100 A 55,55 0 1,1 45,100" fill="transparent"/>
+      </defs>
+      <text class="moon-curved-text" id="moonMessage">
+        <textPath href="#moonCurve" startOffset="50%" text-anchor="middle"></textPath>
+      </text>
+    </svg>
+  </div>
+  <img src="assets/planet-rose.png" alt="" class="planet-rose floating">
+  <img src="assets/planet-mystic.png" alt="" class="planet-mystic floating">
+
+  <!-- Stars -->
+  <img src="assets/star-twinkle.png" alt="" class="star star-1 twinkle">
+  <img src="assets/star-twinkle.png" alt="" class="star star-2 twinkle">
+  <img src="assets/star-twinkle.png" alt="" class="star star-3 twinkle">
+  <img src="assets/star-small.png" alt="" class="star star-4 twinkle">
+  <img src="assets/star-small.png" alt="" class="star star-5 twinkle">
+  <img src="assets/star-small.png" alt="" class="star star-6 twinkle">
+  <img src="assets/star-twinkle.png" alt="" class="star star-7 twinkle">
+  <img src="assets/star-small.png" alt="" class="star star-8 twinkle">
+  <img src="assets/star-twinkle.png" alt="" class="star star-9 twinkle">
+  <img src="assets/star-small.png" alt="" class="star star-12 twinkle">
+  <img src="assets/star-small.png" alt="" class="star star-13 twinkle">
+
+  <!-- Gemini constellation (uncomment when you have the asset) -->
+  <!-- <img src="assets/gemini.png" alt="" class="gemini twinkle"> -->
+
+  
+  <!-- Hint message for star click -->
+  <div class="hint-message" id="hintMessage"></div>
+
+  <!-- Void Cat -->
+  <div class="cat-container">
+    <img src="assets/void-cat.png" alt="Void Cat" class="void-cat floating" id="voidCat">
+    <div class="love-message" id="loveMessage">meow! ♥</div>
+  </div>
+
+  <!-- Title -->
+  <p class="title">brian's void cat</p>
+
+  <!-- Buttons -->
+  <div class="buttons">
+    <button class="btn-enter" id="enterVoid">✦ enter the void ✦</button>
+    <button class="btn-exit" id="exitApp">exit</button>
+  </div>
+
+  
+  <!-- Special Message Overlay -->
+  <div class="message-overlay" id="messageOverlay">
+    <div class="message-box">
+      <p class="special-message-text" id="specialMessageText"></p>
+      <button class="btn-close-message" id="closeMessage">close ♥</button>
+    </div>
+  </div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>

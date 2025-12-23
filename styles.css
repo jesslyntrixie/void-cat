@@ -1,0 +1,518 @@
+/* ============================================
+   FONT
+   ============================================ */
+@font-face {
+  font-family: 'PixelFont';
+  src: url('fonts/PressStart2P.ttf') format('truetype');
+}
+
+/* ============================================
+   BASE STYLES
+   ============================================ */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  overflow: hidden;
+  user-select: none;
+}
+
+/* ============================================
+   VOID SCREEN (Pure Black)
+   ============================================ */
+.void-screen {
+  background-color: #000000;
+  width: 100vw;
+  height: 100vh;
+  cursor: none;
+}
+
+/* ============================================
+   HOME SCREEN
+   ============================================ */
+.home {
+  width: 100vw;
+  height: 100vh;
+  position: relative;
+  font-family: 'PixelFont', monospace;
+  cursor: default;
+}
+
+/* Background image */
+.background {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: url('assets/background.png');
+  background-size: cover;
+  background-position: center;
+  z-index: 0;
+}
+
+/* ============================================
+   TINY DOT STARS (Baked)
+   ============================================ */
+.dot {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  background-color: #ffffff;
+  border-radius: 50%;
+  z-index: 1;
+}
+
+/* Scatter dots across the screen */
+.dot-1  { top: 5%;  left: 3%; }
+.dot-2  { top: 8%;  left: 12%; }
+.dot-3  { top: 3%;  left: 25%; }
+.dot-4  { top: 12%; left: 35%; }
+.dot-5  { top: 6%;  left: 48%; }
+.dot-6  { top: 15%; left: 58%; }
+.dot-7  { top: 4%;  left: 72%; }
+.dot-8  { top: 10%; left: 85%; }
+.dot-9  { top: 18%; left: 92%; }
+.dot-10 { top: 22%; left: 8%; }
+.dot-11 { top: 25%; left: 42%; }
+.dot-12 { top: 30%; left: 65%; }
+.dot-13 { top: 28%; left: 88%; }
+.dot-14 { top: 35%; left: 18%; }
+.dot-15 { top: 45%; left: 78%; }
+.dot-16 { top: 55%; left: 4%; }
+.dot-17 { top: 58%; left: 92%; }
+.dot-18 { top: 65%; left: 15%; }
+.dot-19 { top: 62%; left: 82%; }
+.dot-20 { top: 72%; left: 25%; }
+.dot-21 { top: 75%; left: 70%; }
+.dot-22 { top: 68%; left: 55%; }
+.dot-23 { top: 82%; left: 38%; }
+.dot-24 { top: 78%; left: 88%; }
+.dot-25 { top: 85%; left: 8%; }
+.dot-26 { top: 2%;  left: 60%; }
+.dot-27 { top: 14%; left: 78%; }
+.dot-28 { top: 38%; left: 3%; }
+.dot-29 { top: 52%; left: 30%; }
+.dot-30 { top: 48%; left: 95%; }
+.dot-31 { top: 88%; left: 52%; }
+.dot-32 { top: 92%; left: 75%; }
+.dot-33 { top: 7%;  left: 40%; }
+.dot-34 { top: 90%; left: 30%; }
+.dot-35 { top: 76%; left: 48%; }
+.dot-36 { top: 84%; left: 65%; }, .dot-36, .dot-40 {
+  width: 3px;
+  height: 3px;
+}
+
+/* More visible yellow/warm tinted dots */
+.dot-5, .dot-11, .dot-19, .dot-24, .dot-26, .dot-29, .dot-33, .dot-35, .dot-39, .dot-41 {
+  background-color: #FFE5A0;
+}
+
+/* Brighter yellow dots */
+.dot-3, .dot-15, .dot-27, .dot-36
+}
+
+/* More visible yellow/warm tinted dots */
+.dot-5, .dot-11, .dot-19, .dot-24, .dot-26, .dot-29, .dot-33 {
+  background-color: #FFE5A0;
+}
+
+/* Brighter yellow dots */
+.dot-3, .dot-15, .dot-27 {
+  background-color: #FFD700;
+}
+
+/* ============================================
+   CELESTIAL OBJECTS
+   ============================================ */
+.moon-container {
+  position: absolute;
+  top: 8%;
+  left: 25%;
+  z-index: 1;
+}
+
+.moon {
+  width: 120px;
+  image-rendering: pixelated;
+  filter: drop-shadow(0 0 15px rgba(232, 228, 217, 0.5));
+  cursor: pointer;
+}
+
+.moon-text-svg {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 280px;
+  height: 280px;
+  pointer-events: none;
+}
+
+.moon-curved-text {
+  font-family: 'PixelFont', monospace;
+  font-size: 10px;
+  fill: #FFF8DC;
+  filter: drop-shadow(0 0 8px rgba(255, 248, 220, 0.8));
+}
+
+.planet-rose {
+  position: absolute;
+  top: 30%;
+  right: 8%;
+  width: 180px;
+  z-index: 1;
+  image-rendering: pixelated;
+  filter: drop-shadow(0 0 20px rgba(212, 132, 154, 0.4));
+}
+
+.planet-mystic {
+  position: absolute;
+  bottom: 12%;
+  left: 5%;
+  width: 230px;
+  z-index: 1;
+  image-rendering: pixelated;
+  filter: drop-shadow(0 0 20px rgba(74, 138, 143, 0.4));
+}
+
+/* ============================================
+   STARS
+   ============================================ */
+.star {
+  position: absolute;
+  z-index: 1;
+  image-rendering: pixelated;
+}
+
+/* Large twinkle stars get subtle glow */
+.star-1 { top: 10%; left: 5%; width: 48px; animation-delay: 0s; filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.6)); }
+.star-2 { top: 5%; right: 10%; width: 48px; animation-delay: -0.5s; filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.6)); }
+.star-3 { top: 20%; left: 18%; width: 40px; animation-delay: -1s; filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.5)); }
+.star-7 { bottom: 18%; right: 35%; width: 44px; animation-delay: -1.2s; filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.6)); }
+.star-9 { top: 50%; left: 15%; width: 42px; animation-delay: -0.3s; filter: drop-shadow(0 0 8px rgba(255, 215, 0, 0.6)); }
+.star-11 { bottom: 25%; left: 12%; width: 38px; animation-delay: -1.8s; filter: drop-shadow(0 0 6px rgba(255, 215, 0, 0.5)); }
+
+/* Small stars - no glow, just twinkle */
+.star-4 { top: 15%; right: 25%; width: 28px; animation-delay: -1.5s; }
+.star-5 { top: 45%; left: 25%; width: 28px; animation-delay: -2s; }
+.star-6 { bottom: 30%; right: 12%; width: 28px; animation-delay: -0.7s; }
+.star-8 { bottom: 40%; right: 45%; width: 28px; animation-delay: -2.5s; }
+.star-10 { top: 28%; left: 45%; width: 24px; animation-delay: -1.1s; }
+.star-12 { bottom: 10%; right: 55%; width: 26px; animation-delay: -0.4s; }
+.star-13 { top: 60%; right: 8%; width: 22px; animation-delay: -2.2s; }
+
+/* ============================================
+   GEMINI CONSTELLATION (Optional)
+   ============================================ */
+.gemini {
+  position: absolute;
+  top: 10%;
+  right: 15%;
+  width: 150px;
+  z-index: 1;
+  opacity: 0.8;
+  image-rendering: pixelated;
+}
+
+/* ============================================
+   VOID CAT
+   ============================================ */
+.cat-container {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 2;
+}
+
+.void-cat {
+  cursor: pointer;
+  width: 280px;
+  image-rendering: pixelated;
+  /* Subtle glow effect */
+  filter: drop-shadow(0 0 20px rgba(199, 125, 255, 0.3));
+}
+
+/* ============================================
+   TITLE
+   ============================================ */
+.title {
+  position: absolute;
+  top: 28%;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 14px;
+  color: #b8a5c9;
+  letter-spacing: 4px;
+  z-index: 2;
+  text-shadow: 0 0 10px rgba(199, 125, 255, 0.5);
+}
+
+/* ============================================
+   CREDIT
+   ============================================ */
+.credit {
+  position: absolute;
+  bottom: 20px;
+  left: 30px;
+  font-size: 10px;
+  color: #c77dff;
+  letter-spacing: 2px;
+  z-index: 2;
+  text-shadow: 
+    0 0 10px rgba(199, 125, 255, 0.8),
+    0 0 20px rgba(199, 125, 255, 0.5),
+    0 0 30px rgba(199, 125, 255, 0.3);
+}
+
+/* ============================================
+   LOVE MESSAGE (Easter Egg)
+   ============================================ */
+.love-message {
+  position: absolute;
+  left: 100%;
+  top: 50%;
+  transform: translateY(-50%);
+  margin-left: 20px;
+  font-size: 12px;
+  color: #ff8fbf;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  text-shadow: 
+    0 0 10px rgba(255, 143, 191, 0.9),
+    0 0 20px rgba(255, 143, 191, 0.6),
+    0 0 30px rgba(255, 143, 191, 0.4),
+    0 0 40px rgba(255, 143, 191, 0.2);
+  transition: opacity 0.3s ease;
+}
+
+.love-message.show {
+  opacity: 1;
+}
+
+/* ============================================
+   BUTTONS
+   ============================================ */
+.buttons {
+  position: absolute;
+  bottom: 15%;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+  z-index: 3;
+}
+
+.btn-enter {
+  font-family: 'PixelFont', monospace;
+  font-size: 14px;
+  color: #c77dff;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 15px 30px;
+  text-shadow: 
+    0 0 10px rgba(199, 125, 255, 0.8),
+    0 0 20px rgba(199, 125, 255, 0.5),
+    0 0 30px rgba(199, 125, 255, 0.3);
+  transition: all 0.3s ease;
+}
+
+.btn-enter:hover {
+  color: #e0b0ff;
+  text-shadow: 
+    0 0 15px rgba(224, 176, 255, 1),
+    0 0 30px rgba(224, 176, 255, 0.8),
+    0 0 45px rgba(224, 176, 255, 0.5),
+    0 0 60px rgba(224, 176, 255, 0.3);
+  transform: scale(1.05);
+}
+
+.btn-exit {
+  font-family: 'PixelFont', monospace;
+  font-size: 10px;
+  color: #6a5a7a;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 10px 20px;
+  transition: all 0.3s ease;
+}
+
+.btn-exit:hover {
+  color: #8a7a9a;
+  text-shadow: 0 0 10px rgba(138, 122, 154, 0.5);
+}
+
+/* ============================================
+   ANIMATIONS
+   ============================================ */
+
+/* Floating animation (for cat, planets, moon) */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.floating {
+  animation: float 4s ease-in-out infinite;
+}
+
+/* Different speeds for variety */
+.moon { animation: float 5s ease-in-out infinite; }
+.planet-rose { animation: float 6s ease-in-out infinite; animation-delay: -2s; }
+.planet-mystic { animation: float 7s ease-in-out infinite; animation-delay: -4s; }
+.void-cat { animation: float 3.5s ease-in-out infinite; }
+
+/* Twinkle animation (for stars) */
+@keyframes twinkle {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.3;
+  }
+}
+
+.twinkle {
+  animation: twinkle 2s ease-in-out infinite;
+}
+
+/* Vary twinkle speeds */
+.star-1 { animation: twinkle 2s ease-in-out infinite; }
+.star-2 { cursor: pointer; animation: twinkle 2.5s ease-in-out infinite; animation-delay: -0.5s; }
+.star-3 { animation: twinkle 1.8s ease-in-out infinite; animation-delay: -1s; }
+.star-9 { animation: twinkle 2.1s ease-in-out infinite; animation-delay: -0.3s; }
+.star-10 { animation: twinkle 2.6s ease-in-out infinite; animation-delay: -1.1s; }
+.star-11 { animation: twinkle 2.3s ease-in-out infinite; animation-delay: -1.8s; }
+.star-12 { animation: twinkle 2.8s ease-in-out infinite; animation-delay: -0.4s; }
+.star-13 { animation: twinkle 2s ease-in-out infinite; animation-delay: -2.2s; }
+.star-4 { animation: twinkle 2.2s ease-in-out infinite; animation-delay: -1.5s; }
+.star-5 { animation: twinkle 3s ease-in-out infinite; animation-delay: -2s; }
+.star-6 { animation: twinkle 2.7s ease-in-out infinite; animation-delay: -0.7s; }
+.star-7 { animation: twinkle 1.9s ease-in-out infinite; animation-delay: -1.2s; }
+.star-8 { animation: twinkle 2.4s ease-in-out infinite; animation-delay: -2.5s; }
+
+
+/* Hint message styling */
+.hint-message {
+    position: absolute;
+    top: 8%;
+    right: 13.5%;
+    font-family: 'PixelFont', monospace;
+    font-size: 9px;
+    color: #FFF8DC;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    text-shadow: 
+    0 0 6px rgba(255, 248, 220, 0.6),
+    0 0 12px rgba(255, 248, 220, 0.3);
+    transition: opacity 0.3s ease;
+    z-index: 10;
+}
+
+.hint-message.show {
+    opacity: 1;
+}
+
+/* Special message overlay */
+.message-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.95);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.4s ease;
+}
+
+.message-overlay.show {
+    opacity: 1;
+    pointer-events: all;
+}
+
+.message-box {
+    background: linear-gradient(135deg, rgba(199, 125, 255, 0.25), rgba(255, 143, 191, 0.25));
+    border: 2px solid rgba(199, 125, 255, 0.6);
+    border-radius: 20px;
+    padding: 40px 50px;
+    max-width: 600px;
+    width: 85%;
+    box-shadow: 
+    0 0 30px rgba(199, 125, 255, 0.4),
+    0 0 60px rgba(199, 125, 255, 0.2),
+    inset 0 0 40px rgba(199, 125, 255, 0.1);
+    animation: messageAppear 0.5s ease;
+}
+
+@keyframes messageAppear {
+    from {
+    transform: scale(0.9) translateY(20px);
+    opacity: 0;
+    }
+    to {
+    transform: scale(1) translateY(0);
+    opacity: 1;
+    }
+}
+
+.special-message-text {
+    font-family: 'PixelFont', monospace;
+    font-size: 11px;
+    color: #e0b0ff;
+    line-height: 2;
+    text-align: center;
+    margin-bottom: 30px;
+    text-shadow: 0 0 10px rgba(224, 176, 255, 0.3);
+}
+
+.btn-close-message {
+    font-family: 'PixelFont', monospace;
+    font-size: 12px;
+    color: #ff8fbf;
+    background: transparent;
+    border: 2px solid rgba(255, 143, 191, 0.5);
+    border-radius: 10px;
+    cursor: pointer;
+    padding: 12px 30px;
+    display: block;
+    margin: 0 auto;
+    transition: all 0.3s ease;
+    text-shadow: 0 0 8px rgba(255, 143, 191, 0.5);
+}
+
+.btn-close-message:hover {
+    color: #ffb3d9;
+    border-color: rgba(255, 179, 217, 0.8);
+    background: rgba(255, 143, 191, 0.1);
+    text-shadow: 
+    0 0 15px rgba(255, 179, 217, 0.8),
+    0 0 30px rgba(255, 179, 217, 0.4);
+    transform: scale(1.05);
+}
+
+img {
+  -webkit-user-drag: none;
+  user-select: none;
+  -webkit-user-select: none;
+  pointer-events: auto;
+}
